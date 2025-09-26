@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Estudiantes</title>
+    <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+    
+
+    <script src="script.js"></script>
+
+
+    <div class="container">
+        <div class="header">
+            <h1>📚 Sistema de Gestión de Estudiantes</h1>
+            <p>CRUD con JavaScript y DOM</p>
+        </div>
+
+        <div class="content">
+            <!-- Estadísticas -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEstudiantes">0</div>
+                    <div class="stat-label">Total Estudiantes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="edadPromedio">0</div>
+                    <div class="stat-label">Edad Promedio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="ultimoId">0</div>
+                    <div class="stat-label">Último ID</div>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div id="alertContainer"></div>
+
+            <!-- Formulario para agregar estudiante -->
+            <div class="form-section" id="addForm">
+                <h2 class="form-title">➕ Agregar Nuevo Estudiante</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" placeholder="Ingresa el nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido:</label>
+                        <input type="text" id="apellido" placeholder="Ingresa el apellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" min="15" max="100" placeholder="Ingresa la edad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="codigo">Código:</label>
+                        <input type="text" id="codigo" placeholder="Ej: EST2024001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo:</label>
+                        <input type="email" id="correo" placeholder="estudiante@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion">Dirección:</label>
+                        <input type="text" id="direccion" placeholder="Dirección completa" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="agregarEstudiante()">
+                    ➕ Agregar Estudiante
+                </button>
+            </div>
+
+            <!-- Formulario para editar estudiante -->
+            <div class="form-section" id="editForm">
+                <h2 class="form-title">✏️ Editar Estudiante</h2>
+                <input type="hidden" id="editId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editNombre">Nombre:</label>
+                        <input type="text" id="editNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editApellido">Apellido:</label>
+                        <input type="text" id="editApellido" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEdad">Edad:</label>
+                        <input type="number" id="editEdad" min="15" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCodigo">Código:</label>
+                        <input type="text" id="editCodigo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCorreo">Correo:</label>
+                        <input type="email" id="editCorreo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDireccion">Dirección:</label>
+                        <input type="text" id="editDireccion" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="actualizarEstudiante()">
+                    💾 Guardar Cambios
+                </button>
+                <button class="btn btn-cancel" onclick="cancelarEdicion()">
+                    ❌ Cancelar
+                </button>
+            </div>
+
+            <!-- Tabla de estudiantes -->
+            <div class="table-section">
+                <div class="table-title">📋 Lista de Estudiantes</div>
+                <div class="table-container">
+                    <table id="tablaEstudiantes">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Edad</th>
+                                <th>Código</th>
+                                <th>Correo</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                            <!-- Los estudiantes se mostrarán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
